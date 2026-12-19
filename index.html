@@ -67,7 +67,7 @@
       }
 
       /* ---------- page-wide weather (faint, canvas rain) ---------- */
-      #rain-global{ position:fixed; inset:0; z-index:60; pointer-events:none; }
+      #rain-global{ position:fixed; inset:0; width:100%; height:100%; z-index:60; pointer-events:none; }
       .global-fog{
         position:fixed; left:-20vw; right:-20vw; bottom:-12vh; height:44vh; z-index:1;
         pointer-events:none; opacity:.5;
@@ -187,7 +187,7 @@
       }
       @keyframes fogA{ from{ transform:translateX(-4%) translateY(0); opacity:.75; } to{ transform:translateX(5%) translateY(-2%); opacity:1; } }
       @keyframes fogB{ from{ transform:translateX(5%); opacity:.55; } to{ transform:translateX(-5%); opacity:.95; } }
-      #rain-hero{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+      #rain-hero{ position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
       .hero-inner{ padding:10rem 0 6rem; width:min(1180px, 100% - 3rem); margin-inline:auto; position:relative; z-index:2; }
       @media (max-width:560px){ .hero-inner{ width:calc(100% - 2.25rem); padding-top:8.5rem; } }
       .series-line{
