@@ -540,6 +540,16 @@
         transition:color .35s var(--ease);
       }
       footer .top-link:hover{ color:var(--amber-hi); }
+      .social-row{
+        display:flex; align-items:center; justify-content:center; gap:2.2rem; flex-wrap:wrap;
+        width:min(1180px, 100% - 3rem); margin:1.6rem auto 0;
+      }
+      .social-row a{
+        font-family:var(--sans); font-size:.74rem; letter-spacing:.2em; text-transform:uppercase;
+        color:var(--muted); text-decoration:none; padding:.4rem .2rem;
+        transition:color .35s var(--ease);
+      }
+      .social-row a:hover{ color:var(--amber-hi); }
 
       /* ================================================================
          TICS text-effect language, translated to amber-on-night:
@@ -897,6 +907,11 @@
         <small>© 2026 Gideon Sola</small>
         <a class="top-link" href="#top">Back to top ↑</a>
       </div>
+      <nav class="social-row" aria-label="Gideon Sola on social media">
+        <a href="https://www.youtube.com/@GideonSolaBooks" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/gideonsolabooks/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61597994900522" target="_blank" rel="noopener">Facebook</a>
+      </nav>
     </footer>
 
     <script>
