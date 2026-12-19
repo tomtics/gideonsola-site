@@ -66,8 +66,15 @@
         pointer-events:none;
       }
 
-      /* ---------- page-wide weather (faint, canvas rain) ---------- */
-      #rain-global{ position:fixed; inset:0; width:100%; height:100%; z-index:60; pointer-events:none; }
+      /* ---------- page-wide weather (faint) ---------- */
+      .global-rain{
+        position:fixed; inset:-14% 0; z-index:60; pointer-events:none; opacity:.05;
+        background-image:
+          repeating-linear-gradient(103deg, rgba(210,228,238,.9) 0 1px, transparent 1px 110px),
+          repeating-linear-gradient(101deg, rgba(210,228,238,.6) 0 1px, transparent 1px 68px);
+        background-size:380px 380px, 240px 240px;
+        animation:rainFall 1.4s linear infinite;
+      }
       .global-fog{
         position:fixed; left:-20vw; right:-20vw; bottom:-12vh; height:44vh; z-index:1;
         pointer-events:none; opacity:.5;
@@ -187,7 +194,22 @@
       }
       @keyframes fogA{ from{ transform:translateX(-4%) translateY(0); opacity:.75; } to{ transform:translateX(5%) translateY(-2%); opacity:1; } }
       @keyframes fogB{ from{ transform:translateX(5%); opacity:.55; } to{ transform:translateX(-5%); opacity:.95; } }
-      #rain-hero{ position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+      .rain{
+        position:absolute; inset:-12% 0; z-index:0; pointer-events:none; opacity:.55;
+        background-image:
+          repeating-linear-gradient(103deg, rgba(210,228,238,.14) 0 1px, transparent 1px 90px),
+          repeating-linear-gradient(101deg, rgba(210,228,238,.08) 0 1px, transparent 1px 54px);
+        background-size:340px 340px, 220px 220px;
+        animation:rainFall 1.15s linear infinite;
+        will-change:background-position;
+      }
+      .rain-far{
+        opacity:.22;
+        background-image:repeating-linear-gradient(100deg, rgba(210,228,238,.1) 0 1px, transparent 1px 130px);
+        background-size:460px 460px;
+        animation-duration:1.9s;
+      }
+      @keyframes rainFall{ from{ background-position:0 -340px, 0 -220px; } to{ background-position:-58px 340px, -34px 220px; } }
       .hero-inner{ padding:10rem 0 6rem; width:min(1180px, 100% - 3rem); margin-inline:auto; position:relative; z-index:2; }
       @media (max-width:560px){ .hero-inner{ width:calc(100% - 2.25rem); padding-top:8.5rem; } }
       .series-line{
@@ -529,24 +551,6 @@
       }
       .social-row a:hover{ color:var(--amber-hi); }
 
-      /* ---------- headline crack & fizzle (random glitch decay) ---------- */
-      @keyframes crackfizzle{
-        0%{ transform:none; filter:none; opacity:1; clip-path:inset(0 0 0 0); text-shadow:none; }
-        5%{ transform:translate(-4px,1px) skewX(-7deg); clip-path:inset(12% 0 58% 0); text-shadow:-3px 0 var(--amber-hi), 3px 0 rgba(255,255,255,.55); }
-        11%{ transform:translate(3px,-2px) skewX(5deg); clip-path:inset(52% 0 8% 0); text-shadow:3px 0 var(--amber-hi), -3px 0 rgba(255,255,255,.45); }
-        17%{ transform:translate(-2px,0) skewX(-3deg); clip-path:inset(28% 0 34% 0); text-shadow:-2px 0 var(--amber-hi), 2px 0 rgba(255,255,255,.35); }
-        23%{ transform:translate(1px,0); clip-path:inset(0 0 0 0); text-shadow:none; opacity:1; filter:none; }
-        34%{ opacity:.55; filter:blur(1px) brightness(1.6); transform:translateY(-1px); }
-        41%{ opacity:.9; filter:blur(.4px) brightness(1.1); }
-        52%{ opacity:.28; filter:blur(2.2px) brightness(1.9); transform:translateY(-3px); letter-spacing:.015em; }
-        60%{ opacity:.65; filter:blur(1px) brightness(1.3); }
-        72%{ opacity:.07; filter:blur(5px) brightness(2.2); transform:translateY(-6px); letter-spacing:.04em; }
-        84%{ opacity:.04; filter:blur(7px) brightness(2.4); transform:translateY(-8px); letter-spacing:.05em; }
-        93%{ opacity:.55; filter:blur(2px) brightness(1.4); transform:translateY(-2px); letter-spacing:.01em; }
-        100%{ transform:none; filter:none; opacity:1; clip-path:inset(0 0 0 0); text-shadow:none; letter-spacing:normal; }
-      }
-      h1.fizzling, h2.fizzling{ animation:crackfizzle 1.5s steps(60) both; will-change:transform, filter, opacity; }
-
       /* ================================================================
          TICS text-effect language, translated to amber-on-night:
          numbered chapter markers · line-by-line headline reveals ·
@@ -693,6 +697,7 @@
 
       @media (max-width:720px){
         .fog{ filter:blur(22px); }
+        .global-rain{ opacity:.035; }
         .lamp-glow{ width:90vw; }
         .hero h1{ font-size:clamp(3rem, 15vw, 4.4rem); }
       }
@@ -702,13 +707,13 @@
         *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
         .js .reveal, .js .hero-inner > *{ opacity:1 !important; transform:none !important; }
         .hero-video{ display:none; }
-        #rain-global, #rain-hero{ display:none; }
+        .global-rain, .rain{ display:none; }
       }
     </style>
   </head>
   <body id="top">
     <div id="progress" aria-hidden="true"></div>
-    <canvas id="rain-global" aria-hidden="true"></canvas>
+    <div class="global-rain" aria-hidden="true"></div>
     <div class="global-fog" aria-hidden="true"></div>
 
     <header class="site" id="site-header">
@@ -736,7 +741,8 @@
         <div class="fog fog-2" aria-hidden="true" data-parallax="0.22"></div>
         <div class="fog fog-1" aria-hidden="true" data-parallax="0.35"></div>
         <div class="lightning" aria-hidden="true"></div>
-        <canvas id="rain-hero" aria-hidden="true"></canvas>
+        <div class="rain rain-far" aria-hidden="true"></div>
+        <div class="rain" aria-hidden="true"></div>
         <div class="hero-inner" id="hero-inner">
           <p class="series-line"><span><strong>THE UNANSWERED</strong> · Book One</span></p>
           <h1><span class="line-mask"><span class="line-inner" style="--li:0">The Things</span></span><span class="line-mask"><span class="line-inner" style="--li:1">I Never Told</span></span><span class="line-mask"><span class="line-inner" style="--li:2"><em>God</em></span></span></h1>
@@ -1167,166 +1173,6 @@
           window.location.href = 'mailto:readers@gideonsola.com?subject=' + subject + '&body=' + body;
           document.getElementById('join-done').style.display = 'block';
         });
-
-        /* ---------- Realistic canvas rain ----------
-           Depth-layered drops with gradient tails, gusting wind,
-           ground splashes and droplets that gather on the glass,
-           swell, then run down leaving a fading trail. */
-        if (!reduce.matches && window.requestAnimationFrame) {
-          var makeRain = function (canvas, opts) {
-            if (!canvas) return null;
-            var ctx = canvas.getContext('2d');
-            var W = 0, H = 0, drops = [], splashes = [], beads = [];
-            var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-            var size = function () {
-              var r = canvas.getBoundingClientRect();
-              W = Math.max(50, r.width); H = Math.max(50, r.height);
-              canvas.width = W * dpr; canvas.height = H * dpr;
-              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            };
-            size();
-            var newDrop = function (anywhere) {
-              var z = Math.random();
-              return {
-                x: Math.random() * (W + 80) - 40,
-                y: anywhere ? Math.random() * H : -30 - Math.random() * 60,
-                z: z,
-                len: (9 + z * 26) * opts.lenScale,
-                sp: (7.5 + z * 13) * opts.speed
-              };
-            };
-            var count = Math.min(opts.maxDrops, Math.floor(window.innerWidth / opts.per));
-            for (var i = 0; i < count; i++) drops.push(newDrop(true));
-            var newBead = function () {
-              return {
-                x: Math.random() * W, y: Math.random() * H * 0.92,
-                r: 0.5 + Math.random() * 0.9, max: 1.7 + Math.random() * 1.6,
-                run: false, vy: 0, wob: Math.random() * 6.28, trail: []
-              };
-            };
-            if (opts.beads) for (var b = 0; b < 24; b++) beads.push(newBead());
-            return {
-              resize: size,
-              step: function (t, dt) {
-                ctx.clearRect(0, 0, W, H);
-                var gust = -0.16 + Math.sin(t * 0.00021) * 0.05 + Math.sin(t * 0.00097) * 0.028;
-                var buckets = [[], [], []];
-                var k;
-                for (k = 0; k < drops.length; k++) {
-                  var d = drops[k];
-                  d.y += d.sp * dt; d.x += d.sp * gust * dt;
-                  if (d.y - d.len > H) {
-                    if (opts.splashes && d.z > 0.45 && splashes.length < 80 && Math.random() < 0.5) {
-                      splashes.push({ x: d.x, r: 0.8, max: 2.6 + d.z * 4.5, a: 0.32 * opts.alpha });
-                    }
-                    drops[k] = newDrop(false);
-                  } else {
-                    buckets[d.z < 0.34 ? 0 : (d.z < 0.7 ? 1 : 2)].push(d);
-                  }
-                }
-                var styles = [
-                  'rgba(196,218,232,' + (0.10 * opts.alpha) + ')',
-                  'rgba(205,226,240,' + (0.17 * opts.alpha) + ')',
-                  'rgba(216,236,248,' + (0.30 * opts.alpha) + ')'
-                ];
-                var widths = [0.7, 1.05, 1.5];
-                for (var bi = 0; bi < 3; bi++) {
-                  ctx.strokeStyle = styles[bi]; ctx.lineWidth = widths[bi]; ctx.lineCap = 'round';
-                  ctx.beginPath();
-                  for (k = 0; k < buckets[bi].length; k++) {
-                    var p = buckets[bi][k];
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(p.x - gust * p.len, p.y - p.len);
-                  }
-                  ctx.stroke();
-                }
-                if (opts.splashes) {
-                  ctx.lineWidth = 0.8;
-                  for (k = splashes.length - 1; k >= 0; k--) {
-                    var s = splashes[k];
-                    s.r += 0.55 * dt * 1.6; s.a -= 0.010 * dt * 1.6;
-                    if (s.a <= 0 || s.r > s.max) { splashes.splice(k, 1); continue; }
-                    ctx.strokeStyle = 'rgba(205,226,240,' + Math.max(0, s.a) + ')';
-                    ctx.beginPath();
-                    ctx.ellipse(s.x, H - 3, s.r, s.r * 0.30, 0, 0, 6.2832);
-                    ctx.stroke();
-                  }
-                }
-                if (opts.beads) {
-                  for (k = beads.length - 1; k >= 0; k--) {
-                    var bd = beads[k], j;
-                    if (!bd.run) {
-                      bd.r += 0.0038 * dt;
-                      if (bd.r >= bd.max && Math.random() < 0.006 * dt) { bd.run = true; bd.vy = 0.35; }
-                    } else {
-                      bd.vy = Math.min(bd.vy + 0.055 * dt, 6.5);
-                      bd.y += bd.vy * dt;
-                      bd.x += Math.sin(bd.y * 0.05 + bd.wob) * 0.35 * dt;
-                      bd.r = Math.max(0.55, bd.r - 0.006 * bd.vy * dt);
-                      bd.trail.push({ x: bd.x, y: bd.y - bd.r, r: bd.r * 0.62, a: 0.20 });
-                      if (bd.trail.length > 26) bd.trail.shift();
-                      if (bd.y > H + 6 || bd.r <= 0.6) { beads[k] = newBead(); continue; }
-                    }
-                    for (j = 0; j < bd.trail.length; j++) {
-                      var tp = bd.trail[j]; tp.a -= 0.0016 * dt;
-                      if (tp.a <= 0) continue;
-                      ctx.fillStyle = 'rgba(200,222,238,' + tp.a + ')';
-                      ctx.beginPath(); ctx.arc(tp.x, tp.y, tp.r, 0, 6.2832); ctx.fill();
-                    }
-                    bd.trail = bd.trail.filter(function (tp) { return tp.a > 0; });
-                    ctx.fillStyle = 'rgba(198,220,238,0.10)';
-                    ctx.strokeStyle = 'rgba(222,238,250,0.30)';
-                    ctx.lineWidth = 0.7;
-                    ctx.beginPath(); ctx.arc(bd.x, bd.y, bd.r, 0, 6.2832); ctx.fill(); ctx.stroke();
-                    ctx.fillStyle = 'rgba(240,250,255,0.5)';
-                    ctx.beginPath(); ctx.arc(bd.x - bd.r * 0.3, bd.y - bd.r * 0.35, Math.max(0.35, bd.r * 0.22), 0, 6.2832); ctx.fill();
-                  }
-                }
-              }
-            };
-          };
-          var heroRain = makeRain(document.getElementById('rain-hero'),
-            { maxDrops: 185, per: 7, alpha: 1, lenScale: 1, speed: 1, splashes: true, beads: true });
-          var globalRain = makeRain(document.getElementById('rain-global'),
-            { maxDrops: 64, per: 24, alpha: 0.16, lenScale: 0.8, speed: 0.9, splashes: false, beads: false });
-          var rainEngines = [heroRain, globalRain].filter(Boolean);
-          if (rainEngines.length) {
-            var lastT = 0, rainResize;
-            window.addEventListener('resize', function () {
-              clearTimeout(rainResize);
-              rainResize = setTimeout(function () { rainEngines.forEach(function (e) { e.resize(); }); }, 180);
-            });
-            var rainLoop = function (t) {
-              var dt = Math.min((t - lastT) / 16.7, 3) || 1; lastT = t;
-              if (!document.hidden) rainEngines.forEach(function (e) { e.step(t, dt); });
-              window.requestAnimationFrame(rainLoop);
-            };
-            window.requestAnimationFrame(rainLoop);
-          }
-        }
-
-        /* ---------- Random headline crack & fizzle ---------- */
-        if (!reduce.matches) {
-          var headlines = Array.prototype.slice.call(document.querySelectorAll('h1, h2'));
-          var fizzleNext = function () {
-            setTimeout(function () {
-              if (!document.hidden && headlines.length) {
-                var visible = headlines.filter(function (h) {
-                  if (h.classList.contains('fizzling')) return false;
-                  var r = h.getBoundingClientRect();
-                  return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
-                });
-                if (visible.length) {
-                  var pick = visible[Math.floor(Math.random() * visible.length)];
-                  pick.classList.add('fizzling');
-                  setTimeout(function () { pick.classList.remove('fizzling'); }, 1600);
-                }
-              }
-              fizzleNext();
-            }, 3500 + Math.random() * 5000);
-          };
-          fizzleNext();
-        }
       })();
     </script>
   </body>
