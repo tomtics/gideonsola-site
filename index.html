@@ -73,9 +73,9 @@
         background:radial-gradient(ellipse 60% 100% at 30% 100%, rgba(151,175,188,.10), transparent 70%),
                    radial-gradient(ellipse 55% 100% at 75% 100%, rgba(151,175,188,.08), transparent 70%);
         filter:blur(28px);
-        animation:fogDriftGlobal 38s ease-in-out infinite alternate;
+        animation:fogDriftGlobal 46s linear infinite;
       }
-      @keyframes fogDriftGlobal{ from{ transform:translateX(-2.5%); } to{ transform:translateX(2.5%); } }
+      @keyframes fogDriftGlobal{ 0%{ transform:translateX(-3.5%); opacity:.28; } 45%{ opacity:.55; } 100%{ transform:translateX(3.5%); opacity:.28; } }
 
       .wrap{ width:min(1180px, 100% - 3rem); margin-inline:auto; position:relative; z-index:2; }
       @media (max-width:560px){ .wrap{ width:calc(100% - 2.25rem); } }
@@ -172,20 +172,20 @@
       .fog-1{
         width:120%; height:34%; left:-10%; bottom:-8%;
         background:radial-gradient(ellipse at center, rgba(170,195,208,.20), transparent 68%);
-        animation:fogA 30s ease-in-out infinite alternate;
+        animation:fogA 34s linear infinite;
       }
       .fog-2{
         width:90%; height:26%; right:-18%; bottom:16%;
         background:radial-gradient(ellipse at center, rgba(170,195,208,.13), transparent 68%);
-        animation:fogB 42s ease-in-out infinite alternate;
+        animation:fogB 46s linear infinite;
       }
       .fog-3{
         width:70%; height:20%; left:-12%; top:18%;
         background:radial-gradient(ellipse at center, rgba(170,195,208,.09), transparent 68%);
-        animation:fogA 52s ease-in-out infinite alternate-reverse;
+        animation:fogA 58s linear infinite; animation-delay:-29s;
       }
-      @keyframes fogA{ from{ transform:translateX(-4%) translateY(0); opacity:.75; } to{ transform:translateX(5%) translateY(-2%); opacity:1; } }
-      @keyframes fogB{ from{ transform:translateX(5%); opacity:.55; } to{ transform:translateX(-5%); opacity:.95; } }
+      @keyframes fogA{ 0%{ transform:translateX(-5%) translateY(0); opacity:.45; } 50%{ opacity:1; } 100%{ transform:translateX(6%) translateY(-2%); opacity:.45; } }
+      @keyframes fogB{ 0%{ transform:translateX(6%); opacity:.35; } 50%{ opacity:.95; } 100%{ transform:translateX(-6%); opacity:.35; } }
       .hero-inner{ padding:10rem 0 6rem; width:min(1180px, 100% - 3rem); margin-inline:auto; position:relative; z-index:2; }
       @media (max-width:560px){ .hero-inner{ width:calc(100% - 2.25rem); padding-top:8.5rem; } }
       .series-line{
