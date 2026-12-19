@@ -67,14 +67,6 @@
       }
 
       /* ---------- page-wide weather (faint) ---------- */
-      .global-rain{
-        position:fixed; inset:-14% 0; z-index:60; pointer-events:none; opacity:.05;
-        background-image:
-          repeating-linear-gradient(103deg, rgba(210,228,238,.9) 0 1px, transparent 1px 110px),
-          repeating-linear-gradient(101deg, rgba(210,228,238,.6) 0 1px, transparent 1px 68px);
-        background-size:380px 380px, 240px 240px;
-        animation:rainFall 1.4s linear infinite;
-      }
       .global-fog{
         position:fixed; left:-20vw; right:-20vw; bottom:-12vh; height:44vh; z-index:1;
         pointer-events:none; opacity:.5;
@@ -194,22 +186,6 @@
       }
       @keyframes fogA{ from{ transform:translateX(-4%) translateY(0); opacity:.75; } to{ transform:translateX(5%) translateY(-2%); opacity:1; } }
       @keyframes fogB{ from{ transform:translateX(5%); opacity:.55; } to{ transform:translateX(-5%); opacity:.95; } }
-      .rain{
-        position:absolute; inset:-12% 0; z-index:0; pointer-events:none; opacity:.55;
-        background-image:
-          repeating-linear-gradient(103deg, rgba(210,228,238,.14) 0 1px, transparent 1px 90px),
-          repeating-linear-gradient(101deg, rgba(210,228,238,.08) 0 1px, transparent 1px 54px);
-        background-size:340px 340px, 220px 220px;
-        animation:rainFall 1.15s linear infinite;
-        will-change:background-position;
-      }
-      .rain-far{
-        opacity:.22;
-        background-image:repeating-linear-gradient(100deg, rgba(210,228,238,.1) 0 1px, transparent 1px 130px);
-        background-size:460px 460px;
-        animation-duration:1.9s;
-      }
-      @keyframes rainFall{ from{ background-position:0 -340px, 0 -220px; } to{ background-position:-58px 340px, -34px 220px; } }
       .hero-inner{ padding:10rem 0 6rem; width:min(1180px, 100% - 3rem); margin-inline:auto; position:relative; z-index:2; }
       @media (max-width:560px){ .hero-inner{ width:calc(100% - 2.25rem); padding-top:8.5rem; } }
       .series-line{
@@ -697,7 +673,6 @@
 
       @media (max-width:720px){
         .fog{ filter:blur(22px); }
-        .global-rain{ opacity:.035; }
         .lamp-glow{ width:90vw; }
         .hero h1{ font-size:clamp(3rem, 15vw, 4.4rem); }
       }
@@ -707,13 +682,11 @@
         *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
         .js .reveal, .js .hero-inner > *{ opacity:1 !important; transform:none !important; }
         .hero-video{ display:none; }
-        .global-rain, .rain{ display:none; }
       }
     </style>
   </head>
   <body id="top">
     <div id="progress" aria-hidden="true"></div>
-    <div class="global-rain" aria-hidden="true"></div>
     <div class="global-fog" aria-hidden="true"></div>
 
     <header class="site" id="site-header">
@@ -741,8 +714,6 @@
         <div class="fog fog-2" aria-hidden="true" data-parallax="0.22"></div>
         <div class="fog fog-1" aria-hidden="true" data-parallax="0.35"></div>
         <div class="lightning" aria-hidden="true"></div>
-        <div class="rain rain-far" aria-hidden="true"></div>
-        <div class="rain" aria-hidden="true"></div>
         <div class="hero-inner" id="hero-inner">
           <p class="series-line"><span><strong>THE UNANSWERED</strong> · Book One</span></p>
           <h1><span class="line-mask"><span class="line-inner" style="--li:0">The Things</span></span><span class="line-mask"><span class="line-inner" style="--li:1">I Never Told</span></span><span class="line-mask"><span class="line-inner" style="--li:2"><em>God</em></span></span></h1>
